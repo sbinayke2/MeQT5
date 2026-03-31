@@ -1,39 +1,114 @@
-# FILE STRUCTURE
+# 🧠 System Architecture & File Structure
 
-- **agent.py**: contains all agents.
+This project is designed as a modular **agentic RAG system**, where different components handle retrieval, reasoning, memory, and generation in a structured pipeline.
 
-- **agent_store.py**: contains code for the agent selection process.
+Below is a breakdown of how each module contributes to the overall system:
 
-- **commands.sh**: basic shell commands to setup the environment to run our application.
+---
 
-- **Requirements.txt**: contains all dependencies needed to be installed.
-  
-- **custom_generate.py**: contains code for a custom generate function required at many places in our codebase.
-  
-- **filter.py**: contains code for the tasks of context filtering.
+## 🔹 Core Orchestration
 
-- **complexity_evaluator.py**: contains code for evaluating the complexity of a query and determining the class in which this query belongs.
+- **wrapper.py**  
+  Combines all components into a single end-to-end pipeline. Acts as the main execution flow coordinating agents, retrieval, and generation.
 
-- **database.py**: initializes rag client using PATHWAY.
+- **agent.py**  
+  Defines the core agents responsible for retrieval, reasoning, and response generation.
 
-- **rag_server.py**: initializes a pathway vectorserver.
+- **agent_store.py**  
+  Handles agent selection logic based on query type and complexity.
 
-- **rag_client.py**: client for pathway vector server.
+---
 
-- **hr_database.txt**: databse for HR manager.
+## 🔹 Query Understanding & Decomposition
 
-- **llm_ui.py**: streamlitt front of our UI application.
+- **complexity_evaluator.py**  
+  Classifies incoming queries based on complexity to decide processing strategy.
 
-- **memory.py**: contains code for short and core memory.
+- **query_decomposer.py**  
+  Breaks complex multi-hop queries into smaller, manageable sub-queries for improved reasoning.
 
-- **prompts.py**: contains all prompt templates required.
+---
 
-- **query_decomposer.py**: contains code for breaking complex multi-hop queries to simple single-hop sub-queries.
+## 🔹 Retrieval Layer (RAG)
 
-- **sandbox.py**: contains code for code guardrailing using sandboxing.
+- **database.py**  
+  Initializes the RAG client using Pathway for document ingestion and indexing.
 
-- **variables.py**: fill your API keys here.
+- **rag_server.py**  
+  Sets up the Pathway vector server for efficient similarity search.
 
-- **wrapper.py**: combines all of our codebase into a single pipeline.
+- **rag_client.py**  
+  Interfaces with the vector server to fetch relevant context.
 
-- **cache**: cache for loading huggingface models.
+- **filter.py**  
+  Filters retrieved context to improve relevance and reduce noise.
+
+---
+
+## 🔹 Memory & Context Handling
+
+- **memory.py**  
+  Manages short-term and core memory to maintain context across multiple steps and agent interactions.
+
+---
+
+## 🔹 Generation & Prompting
+
+- **custom_generate.py**  
+  Implements custom generation logic used across the pipeline for controlled outputs.
+
+- **prompts.py**  
+  Stores prompt templates used for different agents and tasks.
+
+---
+
+## 🔹 Safety & Execution
+
+- **sandbox.py**  
+  Provides guardrailing and sandboxed execution for generated code to ensure safety.
+
+---
+
+## 🔹 User Interface
+
+- **llm_ui.py**  
+  Streamlit-based interface for interacting with the system and visualizing outputs.
+
+---
+
+## 🔹 Configuration & Setup
+
+- **commands.sh**  
+  Shell script for setting up the environment and running the application.
+
+- **requirements.txt**  
+  Lists all dependencies required to run the project.
+
+- **variables.py**  
+  Stores API keys and configuration variables.
+
+---
+
+## 🔹 Data & Storage
+
+- **hr_database.txt**  
+  Sample dataset used for retrieval and testing.
+
+- **cache/**  
+  Stores cached HuggingFace models for faster loading and inference.
+
+---
+
+## 🧩 How It All Fits Together
+
+1. User query is analyzed for complexity  
+2. Complex queries are decomposed into sub-queries  
+3. Relevant context is retrieved via vector database  
+4. Context is filtered and passed to agents  
+5. Agents collaboratively process and refine responses  
+6. Memory module maintains context across steps  
+7. Final response is generated and displayed via UI  
+
+---
+
+This modular design allows easy experimentation with different retrieval strategies, agent behaviors, and system configurations.
